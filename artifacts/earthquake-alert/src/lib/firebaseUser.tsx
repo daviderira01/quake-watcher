@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { ref, set, onDisconnect, serverTimestamp } from "firebase/database";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 export interface ChatUser {
   id: string;
@@ -43,7 +43,7 @@ export function FirebaseUserProvider({ children }: { children: ReactNode }) {
   const presenceRef = useRef<ReturnType<typeof ref> | null>(null);
 
   const setOnline = useCallback(async (u: ChatUser) => {
-    const userRef = ref(db, `users/${u.id}`);
+    const userRef = ref(getDb(), `users/${u.id}`);
     presenceRef.current = userRef;
     await set(userRef, {
       id: u.id,
@@ -71,7 +71,7 @@ export function FirebaseUserProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     if (user) {
-      const userRef = ref(db, `users/${user.id}`);
+      const userRef = ref(getDb(), `users/${user.id}`);
       void set(userRef, {
         id: user.id,
         name: user.name,

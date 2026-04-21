@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ref, onValue } from "firebase/database";
 import { Link } from "wouter";
 import { Users, LogOut } from "lucide-react";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import { useFirebaseUser, type ChatUser } from "@/lib/firebaseUser";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ export function UserList() {
   const [users, setUsers] = useState<FirebaseUser[]>([]);
 
   useEffect(() => {
-    const usersRef = ref(db, "users");
+    const usersRef = ref(getDb(), "users");
     const unsub = onValue(usersRef, (snap) => {
       const data = snap.val() as Record<string, FirebaseUser> | null;
       if (!data) { setUsers([]); return; }

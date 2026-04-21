@@ -8,7 +8,6 @@ import {
   remove,
   off,
   update,
-  get,
 } from "firebase/database";
 import { Link } from "wouter";
 import {
@@ -19,7 +18,7 @@ import {
   Navigation,
   ExternalLink,
 } from "lucide-react";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import { useFirebaseUser, type ChatUser } from "@/lib/firebaseUser";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -194,7 +193,7 @@ export function ChatRoom({
   const mapBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/map`;
 
   useEffect(() => {
-    const otherRef = ref(db, `users/${otherUserId}`);
+    const otherRef = ref(getDb(), `users/${otherUserId}`);
     const unsub = onValue(otherRef, (snap) => {
       const data = snap.val() as (ChatUser & { online: boolean }) | null;
       if (data) {
@@ -206,7 +205,7 @@ export function ChatRoom({
   }, [otherUserId]);
 
   useEffect(() => {
-    const msgsRef = ref(db, `messages/${roomId}`);
+    const msgsRef = ref(getDb(), `messages/${roomId}`);
     const unsub = onValue(msgsRef, (snap) => {
       const data = snap.val() as Record<string, Omit<ChatMsg, "id">> | null;
       if (!data) { setMessages([]); return; }
@@ -215,12 +214,22 @@ export function ChatRoom({
         .sort((a, b) => a.timestamp - b.timestamp);
       setMessages(list);
       setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+
+      const pendingDelivery: Record<string, string> = {};
+      for (const [id, msg] of Object.entries(data)) {
+        if (msg.senderId === otherUserId && msg.status !== "delivered") {
+          pendingDelivery[`messages/${roomId}/${id}/status`] = "delivered";
+        }
+      }
+      if (Object.keys(pendingDelivery).length > 0) {
+        void update(ref(getDb(), "/"), pendingDelivery);
+      }
     });
     return () => unsub();
-  }, [roomId]);
+  }, [roomId, otherUserId]);
 
   useEffect(() => {
-    const typingRef = ref(db, `typing/${roomId}/${otherUserId}`);
+    const typingRef = ref(getDb(), `typing/${roomId}/${otherUserId}`);
     const unsub = onValue(typingRef, (snap) => {
       setOtherTyping(snap.val() === true);
     });
@@ -232,7 +241,7 @@ export function ChatRoom({
   }, [messages, otherTyping]);
 
   const setMyTyping = useCallback((typing: boolean) => {
-    const typingRef = ref(db, `typing/${roomId}/${user.id}`);
+    const typingRef = ref(getDb(), `typing/${roomId}/${user.id}`);
     if (typing) {
       void set(typingRef, true);
     } else {
@@ -254,7 +263,7 @@ export function ChatRoom({
     setText("");
     setMyTyping(false);
     if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
-    await push(ref(db, `messages/${roomId}`), {
+    await push(ref(getDb(), `messages/${roomId}`), {
       type: "text",
       text: trimmed,
       senderId: user.id,
@@ -276,7 +285,7 @@ export function ChatRoom({
           timeout: 10000,
         })
       );
-      await push(ref(db, `messages/${roomId}`), {
+      await push(ref(getDb(), `messages/${roomId}`), {
         type: "location",
         lat: pos.coords.latitude,
         lng: pos.coords.longitude,
@@ -291,24 +300,6 @@ export function ChatRoom({
     }
   };
 
-  useEffect(() => {
-    const markDelivered = async () => {
-      const msgsRef = ref(db, `messages/${roomId}`);
-      const snap = await get(msgsRef);
-      const data = snap.val() as Record<string, Omit<ChatMsg, "id">> | null;
-      if (!data) return;
-      const updates: Record<string, string> = {};
-      for (const [id, msg] of Object.entries(data)) {
-        if (msg.senderId === otherUserId && msg.status !== "delivered") {
-          updates[`messages/${roomId}/${id}/status`] = "delivered";
-        }
-      }
-      if (Object.keys(updates).length > 0) {
-        await update(ref(db, "/"), updates);
-      }
-    };
-    void markDelivered();
-  }, [roomId, otherUserId]);
 
   return (
     <div className="flex flex-col h-full">

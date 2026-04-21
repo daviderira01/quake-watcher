@@ -1,11 +1,11 @@
 import { useParams } from "wouter";
-import { useFirebaseUser } from "@/lib/firebaseUser";
+import { FirebaseUserProvider, useFirebaseUser } from "@/lib/firebaseUser";
 import { useUserLocation } from "@/hooks/useLocation";
 import { UserRegistration } from "@/components/chat/UserRegistration";
 import { UserList } from "@/components/chat/UserList";
 import { ChatRoom } from "@/components/chat/ChatRoom";
 
-export default function Chat() {
+function ChatContent() {
   const { user } = useFirebaseUser();
   const { userId } = useParams<{ userId?: string }>();
   const { location } = useUserLocation();
@@ -33,5 +33,13 @@ export default function Chat() {
     <div className="h-[calc(100vh-56px)] md:h-screen flex flex-col">
       <UserList />
     </div>
+  );
+}
+
+export default function Chat() {
+  return (
+    <FirebaseUserProvider>
+      <ChatContent />
+    </FirebaseUserProvider>
   );
 }

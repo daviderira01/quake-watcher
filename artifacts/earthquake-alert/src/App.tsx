@@ -4,7 +4,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/lib/i18n";
 import { AlertPreferencesProvider } from "@/lib/alertPreferences";
-import { FirebaseUserProvider } from "@/lib/firebaseUser";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { AlertBanner } from "@/components/AlertBanner";
 import { useEarthquakeNotifications } from "@/hooks/useEarthquakeNotifications";
@@ -62,14 +61,12 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <AlertPreferencesProvider>
-          <FirebaseUserProvider>
-            <TooltipProvider>
-              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                <Router />
-              </WouterRouter>
-              <Toaster />
-            </TooltipProvider>
-          </FirebaseUserProvider>
+          <TooltipProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+            <Toaster />
+          </TooltipProvider>
         </AlertPreferencesProvider>
       </I18nProvider>
     </QueryClientProvider>
