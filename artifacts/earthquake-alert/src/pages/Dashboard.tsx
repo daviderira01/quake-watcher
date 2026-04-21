@@ -12,6 +12,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { EarthquakeCard } from "@/components/earthquakes/EarthquakeCard";
 import { useUserLocation } from "@/hooks/useLocation";
+import { useI18n } from "@/lib/i18n";
 import { cn, getAlertBg, getAlertColor, getMagnitudeColor } from "@/lib/utils";
 
 export default function Dashboard() {
@@ -19,6 +20,7 @@ export default function Dashboard() {
   const [days, setDays] = useState(7);
   const queryClient = useQueryClient();
   const { location, loading: locLoading, error: locError, requestLocation } = useUserLocation();
+  const { t } = useI18n();
 
   const eqParams = {
     minMagnitude,
@@ -69,15 +71,15 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Seismic Dashboard</h1>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("dash.title")}</h1>
           <p className="text-sm text-muted-foreground mt-0.5 font-mono">
-            Real-time USGS earthquake monitoring
+            {t("dash.subtitle")}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            LIVE
+            {t("common.live")}
           </div>
           <button
             data-testid="button-refresh"
@@ -85,7 +87,7 @@ export default function Dashboard() {
             className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
           >
             <RefreshCw className="w-3 h-3" />
-            Refresh
+            {t("common.refresh")}
           </button>
         </div>
       </div>
@@ -116,30 +118,34 @@ export default function Dashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          label="Total Events"
+          testid="total-events"
+          label={t("dash.totalEvents")}
           value={statsLoading ? "—" : String(stats?.totalCount ?? 0)}
           icon={<Globe className="w-4 h-4" />}
-          sub={`Last ${days} days`}
+          sub={t("dash.lastDays", { n: days })}
         />
         <StatCard
-          label="Max Magnitude"
+          testid="max-magnitude"
+          label={t("dash.maxMagnitude")}
           value={statsLoading ? "—" : (stats?.maxMagnitude?.toFixed(1) ?? "—")}
           icon={<TrendingUp className="w-4 h-4" />}
-          sub="Strongest event"
+          sub={t("dash.strongest")}
           valueClass={getMagnitudeColor(stats?.maxMagnitude ?? 0)}
         />
         <StatCard
-          label="Major Events"
+          testid="major-events"
+          label={t("dash.majorEvents")}
           value={statsLoading ? "—" : String(stats?.majorCount ?? 0)}
           icon={<AlertTriangle className="w-4 h-4" />}
-          sub="M7.0 or greater"
+          sub={t("dash.m70orGreater")}
           valueClass="text-red-400"
         />
         <StatCard
-          label="Tsunami Alerts"
+          testid="tsunami-alerts"
+          label={t("dash.tsunamiAlerts")}
           value={statsLoading ? "—" : String(stats?.tsunamiCount ?? 0)}
           icon={<Activity className="w-4 h-4" />}
-          sub="Active warnings"
+          sub={t("dash.activeWarnings")}
           valueClass={(stats?.tsunamiCount ?? 0) > 0 ? "text-red-400" : "text-green-400"}
         />
       </div>
@@ -148,9 +154,9 @@ export default function Dashboard() {
       <div className="flex flex-wrap items-center gap-4 p-4 rounded-lg bg-card border border-card-border">
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">Your Location:</span>
+          <span className="text-sm font-medium">{t("dash.yourLocation")}</span>
           {locLoading ? (
-            <span className="text-sm text-muted-foreground font-mono">Detecting...</span>
+            <span className="text-sm text-muted-foreground font-mono">{t("dash.detecting")}</span>
           ) : location ? (
             <span className="text-sm text-green-400 font-mono" data-testid="text-location">
               {location.lat.toFixed(3)}, {location.lng.toFixed(3)}
@@ -161,14 +167,14 @@ export default function Dashboard() {
               onClick={requestLocation}
               className="text-sm text-primary underline"
             >
-              Enable location
+              {t("dash.enableLocation")}
             </button>
           )}
           {locError && <span className="text-xs text-red-400">({locError})</span>}
         </div>
 
         <div className="flex items-center gap-3 ml-auto">
-          <label className="text-xs text-muted-foreground font-mono">Min Mag:</label>
+          <label className="text-xs text-muted-foreground font-mono">{t("dash.minMag")}</label>
           <select
             data-testid="select-min-magnitude"
             value={minMagnitude}
@@ -181,17 +187,17 @@ export default function Dashboard() {
             <option value={5.0}>M5.0+</option>
           </select>
 
-          <label className="text-xs text-muted-foreground font-mono">Period:</label>
+          <label className="text-xs text-muted-foreground font-mono">{t("dash.period")}</label>
           <select
             data-testid="select-days"
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
             className="text-xs bg-secondary border border-border rounded px-2 py-1 text-foreground font-mono"
           >
-            <option value={1}>24 Hours</option>
-            <option value={3}>3 Days</option>
-            <option value={7}>7 Days</option>
-            <option value={30}>30 Days</option>
+            <option value={1}>{t("period.24h")}</option>
+            <option value={3}>{t("period.3d")}</option>
+            <option value={7}>{t("period.7d")}</option>
+            <option value={30}>{t("period.30d")}</option>
           </select>
         </div>
       </div>
@@ -201,10 +207,10 @@ export default function Dashboard() {
         <div className="lg:col-span-2 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono">
-              Recent Earthquakes
+              {t("dash.recent")}
             </h2>
             <span className="text-xs text-muted-foreground font-mono">
-              {earthquakes?.length ?? 0} events
+              {t("common.events", { n: earthquakes?.length ?? 0 })}
             </span>
           </div>
 
@@ -223,7 +229,7 @@ export default function Dashboard() {
           ) : (
             <div className="text-center py-12 text-muted-foreground">
               <Activity className="w-8 h-8 mx-auto mb-2 opacity-40" />
-              <p className="text-sm">No earthquakes found for the selected filters</p>
+              <p className="text-sm">{t("dash.noEarthquakes")}</p>
             </div>
           )}
         </div>
@@ -232,7 +238,7 @@ export default function Dashboard() {
         <div className="space-y-4">
           <div>
             <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono mb-3">
-              Active Alerts
+              {t("dash.activeAlerts")}
             </h2>
             {alertsLoading ? (
               <div className="space-y-2">
@@ -258,16 +264,16 @@ export default function Dashboard() {
                     </div>
                     <p className="text-xs text-foreground leading-relaxed">{alert.message}</p>
                     {alert.distance != null && (
-                      <p className="text-xs text-muted-foreground mt-1 font-mono">{alert.distance} km away</p>
+                      <p className="text-xs text-muted-foreground mt-1 font-mono">{t("common.kmAway", { n: alert.distance })}</p>
                     )}
                   </div>
                 ))}
               </div>
             ) : (
               <div className="p-4 rounded-md bg-green-500/10 border border-green-500/30 text-center">
-                <p className="text-xs text-green-400 font-medium">No active alerts</p>
+                <p className="text-xs text-green-400 font-medium">{t("dash.noActiveAlerts")}</p>
                 {!location && (
-                  <p className="text-xs text-muted-foreground mt-1">Enable location for nearby alerts</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t("dash.enableForNearby")}</p>
                 )}
               </div>
             )}
@@ -283,13 +289,13 @@ export default function Dashboard() {
               <div className="w-8 h-8 rounded-md bg-primary/20 border border-primary/40 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
                 <Brain className="w-4 h-4 text-primary" />
               </div>
-              <span className="text-sm font-semibold text-primary">AI Analysis</span>
+              <span className="text-sm font-semibold text-primary">{t("dash.aiTitle")}</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Run AI-powered analysis on current seismic patterns to identify trends and get safety recommendations.
+              {t("dash.aiDesc")}
             </p>
             <div className="mt-2 text-xs text-primary font-medium">
-              Launch Analysis &rarr;
+              {t("dash.launchAnalysis")}
             </div>
           </Link>
         </div>
@@ -304,15 +310,17 @@ function StatCard({
   icon,
   sub,
   valueClass = "text-foreground",
+  testid,
 }: {
   label: string;
   value: string;
   icon: React.ReactNode;
   sub: string;
   valueClass?: string;
+  testid: string;
 }) {
   return (
-    <div data-testid={`stat-${label.toLowerCase().replace(" ", "-")}`} className="p-4 rounded-lg bg-card border border-card-border">
+    <div data-testid={`stat-${testid}`} className="p-4 rounded-lg bg-card border border-card-border">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide font-mono">{label}</span>
         <span className="text-muted-foreground">{icon}</span>

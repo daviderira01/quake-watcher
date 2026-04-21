@@ -1,12 +1,14 @@
 import { AlertTriangle, Bell, BellOff, Clock, MapPin } from "lucide-react";
 import { useGetAlerts, getGetAlertsQueryKey } from "@workspace/api-client-react";
 import { useUserLocation } from "@/hooks/useLocation";
+import { useI18n } from "@/lib/i18n";
 import { cn, getAlertBg, getAlertColor, formatTimeAgo } from "@/lib/utils";
 
 const LEVEL_ORDER = { red: 0, orange: 1, yellow: 2, green: 3 };
 
 export default function Alerts() {
   const { location, loading: locLoading, requestLocation } = useUserLocation();
+  const { t } = useI18n();
 
   const alertParams = {
     lat: location?.lat ?? undefined,
@@ -36,9 +38,9 @@ export default function Alerts() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Earthquake Alerts</h1>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("alerts.title")}</h1>
           <p className="text-sm text-muted-foreground mt-0.5 font-mono">
-            M4.0+ events within 1,000 km — last 7 days
+            {t("alerts.subtitle")}
           </p>
         </div>
         {!location && !locLoading && (
@@ -48,7 +50,7 @@ export default function Alerts() {
             className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
           >
             <MapPin className="w-3 h-3" />
-            Enable Location for Nearby Alerts
+            {t("alerts.enableLocation")}
           </button>
         )}
       </div>
@@ -75,9 +77,9 @@ export default function Alerts() {
       {location && (
         <div className="flex items-center gap-2 text-sm text-muted-foreground p-3 rounded-md bg-card border border-card-border">
           <MapPin className="w-4 h-4 text-primary" />
-          <span>Showing alerts near </span>
+          <span>{t("alerts.showingNear")} </span>
           <span className="text-foreground font-mono">{location.lat.toFixed(3)}, {location.lng.toFixed(3)}</span>
-          <span> (radius: 1,000 km)</span>
+          <span> {t("alerts.radius")}</span>
         </div>
       )}
 
@@ -120,7 +122,7 @@ export default function Alerts() {
                     {alert.distance != null && (
                       <span className="flex items-center gap-1">
                         <MapPin className="w-3 h-3" />
-                        {alert.distance} km away
+                        {t("common.kmAway", { n: alert.distance })}
                       </span>
                     )}
                   </div>
@@ -134,20 +136,20 @@ export default function Alerts() {
           {location ? (
             <>
               <BellOff className="w-10 h-10 mx-auto mb-3 text-green-400 opacity-60" />
-              <h3 className="text-sm font-medium text-foreground">No alerts in your area</h3>
-              <p className="text-sm text-muted-foreground mt-1">No significant earthquakes detected within 1,000 km</p>
+              <h3 className="text-sm font-medium text-foreground">{t("alerts.noneInArea")}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{t("alerts.noneDetected")}</p>
             </>
           ) : (
             <>
               <Bell className="w-10 h-10 mx-auto mb-3 text-muted-foreground opacity-40" />
-              <h3 className="text-sm font-medium text-foreground">Location required</h3>
-              <p className="text-sm text-muted-foreground mt-1">Enable location to see alerts near you</p>
+              <h3 className="text-sm font-medium text-foreground">{t("alerts.locationRequired")}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{t("alerts.enableToSee")}</p>
               <button
                 data-testid="button-enable-location-empty"
                 onClick={requestLocation}
                 className="mt-4 px-4 py-2 text-sm rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
               >
-                Enable Location
+                {t("alerts.enable")}
               </button>
             </>
           )}

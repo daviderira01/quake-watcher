@@ -6,6 +6,7 @@ import {
   useAnalyzeEarthquakes,
 } from "@workspace/api-client-react";
 import { useUserLocation } from "@/hooks/useLocation";
+import { useI18n } from "@/lib/i18n";
 import { cn, getRiskLevelColor } from "@/lib/utils";
 
 interface AnalysisResult {
@@ -21,6 +22,7 @@ export default function Analysis() {
   const [minMag, setMinMag] = useState(2.5);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const { location } = useUserLocation();
+  const { t } = useI18n();
 
   const eqParams = { minMagnitude: minMag, limit: 100, days };
   const { data: earthquakes, isLoading: eqLoading } = useGetEarthquakes(eqParams, {
@@ -65,36 +67,36 @@ export default function Analysis() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground tracking-tight">AI Analysis</h1>
+        <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("analysis.title")}</h1>
         <p className="text-sm text-muted-foreground mt-0.5 font-mono">
-          Seismic pattern analysis powered by AI
+          {t("analysis.subtitle")}
         </p>
       </div>
 
       {/* Configuration */}
       <div className="p-5 rounded-lg bg-card border border-card-border space-y-4">
         <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono">
-          Analysis Parameters
+          {t("analysis.parameters")}
         </h2>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="text-xs text-muted-foreground font-mono block mb-1.5">Timeframe</label>
+            <label className="text-xs text-muted-foreground font-mono block mb-1.5">{t("analysis.timeframe")}</label>
             <select
               data-testid="select-analysis-days"
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
               className="w-full text-sm bg-secondary border border-border rounded-md px-3 py-2 text-foreground font-mono"
             >
-              <option value={1}>Last 24 Hours</option>
-              <option value={3}>Last 3 Days</option>
-              <option value={7}>Last 7 Days</option>
-              <option value={14}>Last 14 Days</option>
-              <option value={30}>Last 30 Days</option>
+              <option value={1}>{t("period.24h")}</option>
+              <option value={3}>{t("period.3d")}</option>
+              <option value={7}>{t("period.7d")}</option>
+              <option value={14}>{t("period.14d")}</option>
+              <option value={30}>{t("period.30d")}</option>
             </select>
           </div>
           <div>
-            <label className="text-xs text-muted-foreground font-mono block mb-1.5">Minimum Magnitude</label>
+            <label className="text-xs text-muted-foreground font-mono block mb-1.5">{t("analysis.minMag")}</label>
             <select
               data-testid="select-analysis-magnitude"
               value={minMag}
@@ -111,11 +113,11 @@ export default function Analysis() {
 
         <div className="flex items-center gap-4">
           <div className="text-xs text-muted-foreground font-mono">
-            {eqLoading ? "Loading earthquake data..." : `${earthquakes?.length ?? 0} events loaded`}
+            {eqLoading ? t("analysis.loadingData") : t("analysis.eventsLoaded", { n: earthquakes?.length ?? 0 })}
           </div>
           {location && (
             <div className="text-xs text-primary font-mono">
-              Location: {location.lat.toFixed(2)}, {location.lng.toFixed(2)}
+              {t("analysis.location")} {location.lat.toFixed(2)}, {location.lng.toFixed(2)}
             </div>
           )}
         </div>
@@ -135,12 +137,12 @@ export default function Analysis() {
           {isPending ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              Analyzing {earthquakes?.length ?? 0} Events...
+              {t("analysis.analyzing", { n: earthquakes?.length ?? 0 })}
             </>
           ) : (
             <>
               <Brain className="w-4 h-4" />
-              Launch AI Analysis
+              {t("analysis.launch")}
             </>
           )}
         </button>
@@ -148,7 +150,7 @@ export default function Analysis() {
         {isError && (
           <div className="flex items-center gap-2 text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-md p-3">
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            Analysis failed. Please try again.
+            {t("analysis.failed")}
           </div>
         )}
       </div>
@@ -165,7 +167,7 @@ export default function Analysis() {
             result.riskLevel === "low" && "bg-green-500/10 border-green-500/30",
           )}>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Risk Assessment</span>
+              <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">{t("analysis.riskAssessment")}</span>
               <div className="flex items-center gap-2">
                 <TrendIcon className={cn("w-4 h-4", trendColor)} />
                 <span className={cn("text-xs font-mono font-medium capitalize", trendColor)}>
@@ -187,7 +189,7 @@ export default function Analysis() {
               <div className="flex items-center gap-2 mb-3">
                 <Info className="w-4 h-4 text-primary" />
                 <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono">
-                  Key Findings
+                  {t("analysis.keyFindings")}
                 </h3>
               </div>
               <ul className="space-y-2">
@@ -209,7 +211,7 @@ export default function Analysis() {
               <div className="flex items-center gap-2 mb-3">
                 <CheckCircle className="w-4 h-4 text-green-400" />
                 <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono">
-                  Recommendations
+                  {t("analysis.recommendations")}
                 </h3>
               </div>
               <ul className="space-y-2">
@@ -233,9 +235,9 @@ export default function Analysis() {
       {!result && !isPending && (
         <div className="py-16 text-center">
           <Brain className="w-12 h-12 mx-auto mb-4 text-primary opacity-30" />
-          <h3 className="text-sm font-medium text-foreground">Ready to Analyze</h3>
+          <h3 className="text-sm font-medium text-foreground">{t("analysis.ready")}</h3>
           <p className="text-sm text-muted-foreground mt-1 max-w-sm mx-auto">
-            Configure your parameters above and click "Launch AI Analysis" to get AI-powered insights on recent seismic activity.
+            {t("analysis.readyDesc")}
           </p>
         </div>
       )}

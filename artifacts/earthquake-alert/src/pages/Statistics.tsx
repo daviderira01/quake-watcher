@@ -13,9 +13,11 @@ import {
   Cell,
 } from "recharts";
 import { cn, getMagnitudeColor } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 
 export default function Statistics() {
   const [days, setDays] = useState(7);
+  const { t } = useI18n();
 
   const { data: stats, isLoading } = useGetEarthquakeStats({ days }, {
     query: {
@@ -34,9 +36,9 @@ export default function Statistics() {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Statistics</h1>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("stats.title")}</h1>
           <p className="text-sm text-muted-foreground mt-0.5 font-mono">
-            Seismic activity summary
+            {t("stats.subtitle")}
           </p>
         </div>
         <select
@@ -45,9 +47,9 @@ export default function Statistics() {
           onChange={(e) => setDays(Number(e.target.value))}
           className="text-sm bg-secondary border border-border rounded-md px-3 py-1.5 text-foreground font-mono"
         >
-          <option value={7}>7 Days</option>
-          <option value={14}>14 Days</option>
-          <option value={30}>30 Days</option>
+          <option value={7}>{t("period.7d")}</option>
+          <option value={14}>{t("period.14d")}</option>
+          <option value={30}>{t("period.30d")}</option>
         </select>
       </div>
 
@@ -62,12 +64,12 @@ export default function Statistics() {
           {/* Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: "Total Events", value: stats.totalCount, sub: `In last ${days} days`, color: "text-foreground" },
-              { label: "Avg Magnitude", value: stats.avgMagnitude.toFixed(2), sub: "Mean M", color: getMagnitudeColor(stats.avgMagnitude) },
-              { label: "Max Magnitude", value: stats.maxMagnitude.toFixed(1), sub: "Peak event", color: getMagnitudeColor(stats.maxMagnitude) },
-              { label: "Tsunami Events", value: stats.tsunamiCount, sub: "Warnings issued", color: stats.tsunamiCount > 0 ? "text-red-400" : "text-green-400" },
-            ].map(({ label, value, sub, color }) => (
-              <div key={label} data-testid={`stat-${label.toLowerCase().replace(" ", "-")}`} className="p-4 rounded-lg bg-card border border-card-border">
+              { testid: "total-events", label: t("stats.totalEvents"), value: stats.totalCount, sub: t("stats.inLastDays", { n: days }), color: "text-foreground" },
+              { testid: "avg-magnitude", label: t("stats.avgMag"), value: stats.avgMagnitude.toFixed(2), sub: t("stats.meanM"), color: getMagnitudeColor(stats.avgMagnitude) },
+              { testid: "max-magnitude", label: t("stats.maxMag"), value: stats.maxMagnitude.toFixed(1), sub: t("stats.peak"), color: getMagnitudeColor(stats.maxMagnitude) },
+              { testid: "tsunami-events", label: t("stats.tsunamiEvents"), value: stats.tsunamiCount, sub: t("stats.warningsIssued"), color: stats.tsunamiCount > 0 ? "text-red-400" : "text-green-400" },
+            ].map(({ testid, label, value, sub, color }) => (
+              <div key={testid} data-testid={`stat-${testid}`} className="p-4 rounded-lg bg-card border border-card-border">
                 <div className="text-xs font-mono text-muted-foreground mb-1 uppercase tracking-wide">{label}</div>
                 <div className={cn("text-3xl font-bold font-mono", color)}>{value}</div>
                 <div className="text-xs text-muted-foreground mt-1">{sub}</div>
@@ -78,11 +80,11 @@ export default function Statistics() {
           {/* Category Breakdown */}
           <div className="grid grid-cols-3 gap-4">
             {[
-              { label: "Major (M7+)", count: stats.majorCount, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20" },
-              { label: "Moderate (M5-7)", count: stats.moderateCount, color: "text-orange-400", bg: "bg-orange-500/10 border-orange-500/20" },
-              { label: "Minor (<M5)", count: stats.minorCount, color: "text-green-400", bg: "bg-green-500/10 border-green-500/20" },
-            ].map(({ label, count, color, bg }) => (
-              <div key={label} className={cn("p-4 rounded-lg border text-center", bg)}>
+              { key: "major", label: t("stats.major"), count: stats.majorCount, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20" },
+              { key: "moderate", label: t("stats.moderate"), count: stats.moderateCount, color: "text-orange-400", bg: "bg-orange-500/10 border-orange-500/20" },
+              { key: "minor", label: t("stats.minor"), count: stats.minorCount, color: "text-green-400", bg: "bg-green-500/10 border-green-500/20" },
+            ].map(({ key, label, count, color, bg }) => (
+              <div key={key} className={cn("p-4 rounded-lg border text-center", bg)}>
                 <div className={cn("text-3xl font-bold font-mono", color)}>{count}</div>
                 <div className="text-xs text-muted-foreground mt-1">{label}</div>
               </div>
@@ -92,7 +94,7 @@ export default function Statistics() {
           {/* Events per Day Chart */}
           <div className="p-5 rounded-lg bg-card border border-card-border">
             <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono mb-4">
-              Events Per Day
+              {t("stats.eventsPerDay")}
             </h2>
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={barData} margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
@@ -139,7 +141,7 @@ export default function Statistics() {
           {/* Max Magnitude per Day Line Chart */}
           <div className="p-5 rounded-lg bg-card border border-card-border">
             <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider font-mono mb-4">
-              Peak Magnitude Per Day
+              {t("stats.peakPerDay")}
             </h2>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={barData} margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MapPin, ZoomIn, ZoomOut } from "lucide-react";
 import { useGetEarthquakes, getGetEarthquakesQueryKey } from "@workspace/api-client-react";
 import { useUserLocation } from "@/hooks/useLocation";
+import { useI18n } from "@/lib/i18n";
 import { cn, getMagnitudeColor, getMagnitudeLabel, formatTimeAgo, isRecent } from "@/lib/utils";
 
 function projectCoords(lat: number, lng: number): { x: number; y: number } {
@@ -15,6 +16,7 @@ function projectCoords(lat: number, lng: number): { x: number; y: number } {
 export default function MapView() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { location } = useUserLocation();
+  const { t } = useI18n();
 
   const eqParams = {
     minMagnitude: 4.0,
@@ -35,9 +37,9 @@ export default function MapView() {
     <div className="p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Global Map</h1>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("map.title")}</h1>
           <p className="text-sm text-muted-foreground mt-0.5 font-mono">
-            M4.0+ earthquakes — last 7 days
+            {t("map.subtitle")}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -65,7 +67,7 @@ export default function MapView() {
         <div className="lg:col-span-3 rounded-lg border border-card-border bg-card overflow-hidden">
           {isLoading ? (
             <div className="h-96 flex items-center justify-center">
-              <div className="text-muted-foreground font-mono text-sm">Loading map data...</div>
+              <div className="text-muted-foreground font-mono text-sm">{t("map.loading")}</div>
             </div>
           ) : (
             <div className="relative w-full" style={{ paddingBottom: "50%" }}>
@@ -170,13 +172,13 @@ export default function MapView() {
           {selected ? (
             <div className="p-4 rounded-lg bg-card border border-card-border space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">SELECTED EVENT</span>
+                <span className="text-xs font-mono text-muted-foreground">{t("map.selectedEvent")}</span>
                 <button
                   data-testid="button-deselect"
                   onClick={() => setSelectedId(null)}
                   className="text-xs text-muted-foreground hover:text-foreground"
                 >
-                  Clear
+                  {t("common.clear")}
                 </button>
               </div>
               <div className={cn("text-4xl font-bold font-mono", getMagnitudeColor(selected.magnitude))}>
@@ -187,35 +189,35 @@ export default function MapView() {
               </div>
               <div className="text-sm text-foreground">{selected.place}</div>
               <div className="space-y-1 text-xs text-muted-foreground font-mono">
-                <div>Depth: {selected.depth.toFixed(1)} km</div>
-                <div>Lat: {selected.latitude.toFixed(3)}</div>
-                <div>Lng: {selected.longitude.toFixed(3)}</div>
+                <div>{t("map.depth")}: {selected.depth.toFixed(1)} km</div>
+                <div>{t("map.lat")}: {selected.latitude.toFixed(3)}</div>
+                <div>{t("map.lng")}: {selected.longitude.toFixed(3)}</div>
                 <div>{formatTimeAgo(selected.time)}</div>
               </div>
               {selected.tsunami === 1 && (
                 <div className="text-xs text-red-400 font-semibold bg-red-500/10 border border-red-500/30 rounded p-2">
-                  Tsunami Warning Issued
+                  {t("map.tsunamiWarning")}
                 </div>
               )}
             </div>
           ) : (
             <div className="p-4 rounded-lg bg-card border border-card-border text-center">
               <MapPin className="w-6 h-6 mx-auto mb-2 text-muted-foreground opacity-50" />
-              <p className="text-xs text-muted-foreground">Click a dot on the map to see earthquake details</p>
+              <p className="text-xs text-muted-foreground">{t("map.clickHint")}</p>
             </div>
           )}
 
           <div className="p-4 rounded-lg bg-card border border-card-border">
-            <div className="text-xs font-mono text-muted-foreground mb-2">SUMMARY</div>
+            <div className="text-xs font-mono text-muted-foreground mb-2">{t("map.summary")}</div>
             <div className="text-2xl font-bold font-mono text-foreground">{earthquakes?.length ?? 0}</div>
-            <div className="text-xs text-muted-foreground mt-1">Events shown (M4.0+)</div>
+            <div className="text-xs text-muted-foreground mt-1">{t("map.eventsShown")}</div>
           </div>
 
           {location && (
             <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
               <div className="flex items-center gap-2 text-xs font-mono text-primary mb-1">
                 <MapPin className="w-3 h-3" />
-                YOUR LOCATION
+                {t("map.yourLocation")}
               </div>
               <div className="text-xs text-muted-foreground font-mono">
                 {location.lat.toFixed(4)}, {location.lng.toFixed(4)}
