@@ -3,10 +3,8 @@ import {
   ref,
   push,
   onValue,
-  serverTimestamp,
   set,
   remove,
-  off,
   update,
 } from "firebase/database";
 import { Link } from "wouter";
@@ -233,7 +231,7 @@ export function ChatRoom({
     const unsub = onValue(typingRef, (snap) => {
       setOtherTyping(snap.val() === true);
     });
-    return () => off(typingRef);
+    return () => unsub();
   }, [roomId, otherUserId]);
 
   useEffect(() => {
