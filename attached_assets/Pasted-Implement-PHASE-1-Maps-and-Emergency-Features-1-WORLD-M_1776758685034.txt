@@ -1,0 +1,69 @@
+Implement PHASE 1 - Maps and Emergency Features:
+
+1. WORLD MAP (todos los sismos globales):
+   - Add "Map View" tab showing world map with all USGS earthquakes
+   - Use Leaflet or similar map library
+   - Show earthquake markers with:
+     * Red circles for M7+ (very strong)
+     * Orange circles for M5-6.9 (strong)
+     * Yellow circles for M4-4.9 (moderate)
+     * Green circles for M3-3.9 (weak)
+     * Size represents magnitude
+   - Click marker to see: Location, Magnitude, Depth, Time
+   - Auto-update every 60 seconds
+   - Zoom and pan enabled
+   - Labels in current selected language
+
+2. NEARBY MAP (sismos cerca del usuario):
+   - In "Map View" tab, add toggle: "World Map" / "Nearby Map"
+   - Nearby Map shows:
+     * Circle radius = 100km from user location
+     * Only earthquakes within 100km
+     * Show distance to each earthquake
+     * Red alert if M5+ within 50km
+     * Orange alert if M4+ within 50km
+   - Auto-update every 30 seconds
+   - Click earthquake for details
+   - Labels in current language
+
+3. FLASHLIGHT/LINTERNA:
+   - Add flashlight button in main dashboard (🔦)
+   - Toggle phone light on/off
+   - Label in current language
+   - Works on mobile
+
+4. EMERGENCY CONTACTS:
+   - Add "Emergency Contacts" in hamburger menu
+   - Add/edit/delete emergency contacts (name + phone)
+   - Store in localStorage
+   - When earthquake M5+ detected within 50km:
+     * Show alert with option to call all contacts
+     * One-click call button for each contact
+   - Labels in all 10 languages
+
+5. MORSE CODE WITH FLASHLIGHT:
+   - Add "Morse Chat" button in dashboard
+   - Interface with:
+     * [DOT] [DASH] [SPACE] buttons
+     * [CLEAR] [SEND] buttons
+     * Real-time morse display (.... . .-.. .--)
+     * Real-time letter translation (HELLO)
+   - Quick buttons: [SOS] [HELP] [YES] [NO]
+   - Phone light flashes for each dot/dash
+   - Save messages
+   - Labels in all 10 languages
+
+6. AI RECOMMENDATIONS IN ALL LANGUAGES:
+   - Claude AI responses translated to user's selected language
+   - Works for all 10 languages
+   - "What should I do?" section shows recommendations in current language
+
+IMPORTANT:
+- Keep all previous features working (USGS API, geolocation, dashboard, responsive design, 10 languages)
+- Only add new features, don't modify existing working code
+- Make sure maps work on mobile and desktop
+- Test that hamburger menu still works
+- Test that language switching works with new features
+- All new features should be accessible from main dashboard or hamburger menu
+- Use Tailwind for styling to match existing design
+- Make sure app is still performant (not too slow)

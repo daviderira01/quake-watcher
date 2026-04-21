@@ -24,7 +24,8 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 
 - Live USGS earthquake feed with filtering (magnitude, time period)
 - User geolocation detection for nearby alerts
-- SVG world map with plotted earthquake epicenters
+- Interactive Leaflet world map with react-leaflet (dark CARTO tiles, color-coded CircleMarkers, zoom/pan, popups)
+- World Map / Nearby Map toggle — nearby mode filters to 100km radius, draws Circle overlay, shows danger banner for M5+ within 50km
 - Severity-coded alerts: RED (M7+), ORANGE (M6+), YELLOW (M5+), GREEN (<M5)
 - Tsunami warning detection and prominence
 - AI-powered seismic pattern analysis using OpenAI (responses in user's selected language)
