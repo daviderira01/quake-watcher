@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, AlertTriangle, Brain, Globe, MapPin, RefreshCw, TrendingUp } from "lucide-react";
+import { Activity, AlertTriangle, Brain, Globe, MapPin, Radio, RefreshCw, TrendingUp } from "lucide-react";
 import { useFlashlight } from "@/hooks/useFlashlight";
 import {
   useGetEarthquakes,
@@ -99,6 +99,14 @@ export default function Dashboard() {
             <span>🔦</span>
             {flashState === "on" ? t("dash.flashlightOff") : t("dash.flashlight")}
           </button>
+          <Link
+            href="/morse"
+            data-testid="button-morse-chat"
+            className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
+          >
+            <Radio className="w-3 h-3" />
+            {t("nav.morse")}
+          </Link>
           <button
             data-testid="button-refresh"
             onClick={handleRefresh}

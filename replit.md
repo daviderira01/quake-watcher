@@ -41,6 +41,7 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 - `/analysis` — AI analysis with configurable parameters (responds in selected language)
 - `/stats` — Charts and statistics
 - `/emergency` — Emergency Contacts manager with call/call-all functionality
+- `/morse` — Morse Chat: DOT/DASH input, real-time code+translation display, torch flashing, quick messages (SOS/HELP/YES/NO), message history, code chart
 
 ## Key Commands
 

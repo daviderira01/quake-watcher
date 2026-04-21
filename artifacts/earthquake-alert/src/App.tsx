@@ -10,6 +10,7 @@ import Alerts from "@/pages/Alerts";
 import Analysis from "@/pages/Analysis";
 import Statistics from "@/pages/Statistics";
 import EmergencyContacts from "@/pages/EmergencyContacts";
+import MorseChat from "@/pages/MorseChat";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -33,6 +34,7 @@ function Router() {
           <Route path="/analysis" component={Analysis} />
           <Route path="/stats" component={Statistics} />
           <Route path="/emergency" component={EmergencyContacts} />
+          <Route path="/morse" component={MorseChat} />
           <Route component={NotFound} />
         </Switch>
       </main>
