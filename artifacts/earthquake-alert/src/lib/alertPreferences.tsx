@@ -13,6 +13,8 @@ export interface AlertPreferences {
   distanceThreshold: 50 | 100 | 200;
   sound: boolean;
   vibration: boolean;
+  chatNotifications: boolean;
+  chatSound: boolean;
 }
 
 export interface AlertHistoryItem {
@@ -34,6 +36,8 @@ export const DEFAULT_PREFS: AlertPreferences = {
   distanceThreshold: 100,
   sound: true,
   vibration: true,
+  chatNotifications: true,
+  chatSound: true,
 };
 
 function loadPrefs(): AlertPreferences {

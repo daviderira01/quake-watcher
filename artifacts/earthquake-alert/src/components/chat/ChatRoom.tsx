@@ -18,8 +18,14 @@ import {
 } from "lucide-react";
 import { getDb } from "@/lib/firebase";
 import { useFirebaseUser, type ChatUser } from "@/lib/firebaseUser";
+import { useAlertPreferences } from "@/lib/alertPreferences";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import {
+  playReceiveSound,
+  playSendSound,
+  showChatNotification,
+} from "@/lib/chatNotifications";
 
 type MsgStatus = "sent" | "delivered";
 
@@ -174,6 +180,7 @@ export function ChatRoom({
 }) {
   const { user } = useFirebaseUser();
   const { t } = useI18n();
+  const { prefs } = useAlertPreferences();
   const [otherUser, setOtherUser] = useState<ChatUser | null>(null);
   const [otherOnline, setOtherOnline] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
@@ -184,11 +191,16 @@ export function ChatRoom({
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const knownMsgIds = useRef<Set<string>>(new Set());
+  const isInitialLoad = useRef(true);
+  const prefsRef = useRef(prefs);
+  useEffect(() => { prefsRef.current = prefs; }, [prefs]);
 
   if (!user) return null;
 
   const roomId = getRoomId(user.id, otherUserId);
   const mapBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/map`;
+  const chatBase = import.meta.env.BASE_URL.replace(/\/$/, "") + "/chat";
 
   useEffect(() => {
     const otherRef = ref(getDb(), `users/${otherUserId}`);
@@ -203,10 +215,14 @@ export function ChatRoom({
   }, [otherUserId]);
 
   useEffect(() => {
+    isInitialLoad.current = true;
+    knownMsgIds.current = new Set();
+
     const msgsRef = ref(getDb(), `messages/${roomId}`);
     const unsub = onValue(msgsRef, (snap) => {
       const data = snap.val() as Record<string, Omit<ChatMsg, "id">> | null;
-      if (!data) { setMessages([]); return; }
+      if (!data) { setMessages([]); isInitialLoad.current = false; return; }
+
       const list = Object.entries(data)
         .map(([id, m]) => ({ ...m, id } as ChatMsg))
         .sort((a, b) => a.timestamp - b.timestamp);
@@ -214,17 +230,43 @@ export function ChatRoom({
       setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
 
       const pendingDelivery: Record<string, string> = {};
+      const newIncomingMsgs: Array<{ id: string; msg: Omit<ChatMsg, "id"> }> = [];
+
       for (const [id, msg] of Object.entries(data)) {
         if (msg.senderId === otherUserId && msg.status !== "delivered") {
           pendingDelivery[`messages/${roomId}/${id}/status`] = "delivered";
         }
+        if (!knownMsgIds.current.has(id) && !isInitialLoad.current && msg.senderId === otherUserId) {
+          newIncomingMsgs.push({ id, msg });
+        }
+        knownMsgIds.current.add(id);
       }
+
       if (Object.keys(pendingDelivery).length > 0) {
         void update(ref(getDb(), "/"), pendingDelivery);
       }
+
+      if (newIncomingMsgs.length > 0) {
+        const p = prefsRef.current;
+        const latest = newIncomingMsgs[newIncomingMsgs.length - 1];
+        const preview =
+          latest.msg.type === "location"
+            ? "📍 " + t("chat.location.shared")
+            : (latest.msg as { text: string }).text;
+
+        if (p.chatSound) {
+          playReceiveSound();
+        }
+        if (p.chatNotifications && document.visibilityState !== "visible") {
+          const name = (latest.msg as { senderName: string }).senderName || "";
+          showChatNotification(name, preview, otherUserId, chatBase);
+        }
+      }
+
+      isInitialLoad.current = false;
     });
     return () => unsub();
-  }, [roomId, otherUserId]);
+  }, [roomId, otherUserId, t, chatBase]);
 
   useEffect(() => {
     const typingRef = ref(getDb(), `typing/${roomId}/${otherUserId}`);
@@ -269,6 +311,7 @@ export function ChatRoom({
       timestamp: Date.now(),
       status: "sent",
     });
+    if (prefsRef.current.chatSound) playSendSound();
     setSending(false);
     inputRef.current?.focus();
   };
@@ -292,6 +335,7 @@ export function ChatRoom({
         timestamp: Date.now(),
         status: "sent",
       });
+      if (prefsRef.current.chatSound) playSendSound();
     } catch {
     } finally {
       setGettingLoc(false);

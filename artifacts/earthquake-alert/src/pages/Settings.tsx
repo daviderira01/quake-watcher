@@ -11,6 +11,8 @@ import {
   Vibrate,
   AlertTriangle,
   Settings as SettingsIcon,
+  MessageSquare,
+  Music,
 } from "lucide-react";
 import { useAlertPreferences, type AlertPreferences } from "@/lib/alertPreferences";
 import { useI18n } from "@/lib/i18n";
@@ -259,6 +261,29 @@ export default function Settings() {
           label={t("settings.vibration")}
           icon={<Vibrate className="w-4 h-4" />}
           disabled={!prefs.enabled}
+        />
+      </section>
+
+      {/* Chat Notifications */}
+      <section className="space-y-3">
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+          {t("settings.chatSection")}
+        </h2>
+
+        <Toggle
+          checked={prefs.chatNotifications}
+          onChange={(v) => update({ chatNotifications: v })}
+          label={t("settings.chatNotifications")}
+          description={t("settings.chatNotificationsDesc")}
+          icon={<MessageSquare className="w-4 h-4" />}
+        />
+
+        <Toggle
+          checked={prefs.chatSound}
+          onChange={(v) => update({ chatSound: v })}
+          label={t("settings.chatSound")}
+          description={t("settings.chatSoundDesc")}
+          icon={prefs.chatSound ? <Music className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         />
       </section>
 
