@@ -206,10 +206,10 @@ export default function MapView() {
         </div>
       )}
 
-      {/* Leaflet Map */}
+      {/* Leaflet Map — isolation:isolate keeps Leaflet's internal z-indexes contained */}
       <div
         className="rounded-lg border border-border overflow-hidden"
-        style={{ height: "62vh", minHeight: "420px" }}
+        style={{ height: "62vh", minHeight: "420px", isolation: "isolate" }}
       >
         {isLoading ? (
           <div className="h-full flex items-center justify-center bg-card">

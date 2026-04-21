@@ -69,26 +69,26 @@ export default function Dashboard() {
   const topAlerts = (alerts ?? []).filter((a) => a.level === "red" || a.level === "orange").slice(0, 3);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("dash.title")}</h1>
-          <p className="text-sm text-muted-foreground mt-0.5 font-mono">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">{t("dash.title")}</h1>
+          <p className="text-sm text-muted-foreground mt-0.5 font-mono hidden sm:block">
             {t("dash.subtitle")}
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
-            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            {t("common.live")}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" />
+            <span className="hidden sm:inline">{t("common.live")}</span>
           </div>
           <button
             data-testid="button-flashlight"
             onClick={() => void toggleFlash()}
             title={flashState === "unsupported" ? t("dash.flashlightUnsupported") : t("dash.flashlight")}
             className={cn(
-              "flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
+              "flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors",
               flashState === "on"
                 ? "bg-amber-400 text-black hover:bg-amber-300"
                 : flashState === "unsupported"
@@ -97,23 +97,25 @@ export default function Dashboard() {
             )}
           >
             <span>🔦</span>
-            {flashState === "on" ? t("dash.flashlightOff") : t("dash.flashlight")}
+            <span className="hidden sm:inline">
+              {flashState === "on" ? t("dash.flashlightOff") : t("dash.flashlight")}
+            </span>
           </button>
           <Link
             href="/morse"
             data-testid="button-morse-chat"
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
           >
             <Radio className="w-3 h-3" />
-            {t("nav.morse")}
+            <span className="hidden sm:inline">{t("nav.morse")}</span>
           </Link>
           <button
             data-testid="button-refresh"
             onClick={handleRefresh}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-secondary text-secondary-foreground hover:bg-accent transition-colors"
           >
             <RefreshCw className="w-3 h-3" />
-            {t("common.refresh")}
+            <span className="hidden sm:inline">{t("common.refresh")}</span>
           </button>
         </div>
       </div>
