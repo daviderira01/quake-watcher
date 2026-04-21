@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/lib/i18n";
 import { AlertPreferencesProvider } from "@/lib/alertPreferences";
+import { FirebaseUserProvider } from "@/lib/firebaseUser";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { AlertBanner } from "@/components/AlertBanner";
 import { useEarthquakeNotifications } from "@/hooks/useEarthquakeNotifications";
@@ -15,6 +16,7 @@ import Statistics from "@/pages/Statistics";
 import EmergencyContacts from "@/pages/EmergencyContacts";
 import MorseChat from "@/pages/MorseChat";
 import Settings from "@/pages/Settings";
+import Chat from "@/pages/Chat";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -45,6 +47,8 @@ function Router() {
           <Route path="/emergency" component={EmergencyContacts} />
           <Route path="/morse" component={MorseChat} />
           <Route path="/settings" component={Settings} />
+          <Route path="/chat" component={Chat} />
+          <Route path="/chat/:userId" component={Chat} />
           <Route component={NotFound} />
         </Switch>
       </main>
@@ -58,12 +62,14 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <AlertPreferencesProvider>
-          <TooltipProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-            <Toaster />
-          </TooltipProvider>
+          <FirebaseUserProvider>
+            <TooltipProvider>
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                <Router />
+              </WouterRouter>
+              <Toaster />
+            </TooltipProvider>
+          </FirebaseUserProvider>
         </AlertPreferencesProvider>
       </I18nProvider>
     </QueryClientProvider>

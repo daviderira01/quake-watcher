@@ -39,6 +39,13 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 - Full i18n system with 10 languages (en, es, fr, ar, zh, pt, ru, ja, de, hi), localStorage persistence, RTL support
 - 🔦 Flashlight/Torch button using Web Torch API (device camera torch)
 - Emergency Contacts manager with localStorage storage, call buttons, and alert integration
+- Firebase Realtime Database chat system:
+  - User registration (name + email, no password, stored in localStorage + RTDB)
+  - Online/offline presence tracking via `onDisconnect` + serverTimestamp
+  - Real-time 1:1 messaging with sorted room IDs (`${userId}_${userId}`)
+  - Typing indicators with 2-second debounce
+  - GPS location sharing with haversine distance + bearing calculation
+  - Location messages with "View on map" link
 
 ## Pages
 
@@ -49,6 +56,8 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 - `/stats` — Charts and statistics
 - `/emergency` — Emergency Contacts manager with call/call-all functionality
 - `/morse` — Morse Chat: DOT/DASH input, real-time code+translation display, torch flashing, quick messages (SOS/HELP/YES/NO), message history, code chart
+- `/chat` — User list with online/offline indicators; click any user to open chat room
+- `/chat/:userId` — 1:1 chat room with real-time messages, typing indicator, location sharing
 
 ## Key Commands
 
@@ -60,3 +69,10 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 
 - `AI_INTEGRATIONS_OPENAI_BASE_URL` — Replit AI proxy URL (auto-set)
 - `AI_INTEGRATIONS_OPENAI_API_KEY` — Replit AI key (auto-set)
+- `VITE_FIREBASE_API_KEY` — Firebase project API key (shared env)
+- `VITE_FIREBASE_AUTH_DOMAIN` — Firebase auth domain (shared env)
+- `VITE_FIREBASE_DATABASE_URL` — Firebase Realtime Database URL (shared env)
+- `VITE_FIREBASE_PROJECT_ID` — Firebase project ID: quake-watcher (shared env)
+- `VITE_FIREBASE_STORAGE_BUCKET` — Firebase storage bucket (shared env)
+- `VITE_FIREBASE_MESSAGING_SENDER_ID` — Firebase messaging sender ID (shared env)
+- `VITE_FIREBASE_APP_ID` — Firebase app ID (shared env)
