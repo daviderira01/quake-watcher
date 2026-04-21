@@ -1,0 +1,65 @@
+Add simple chat between users with location sharing using Firebase:
+
+1. FIREBASE SETUP:
+   - Initialize Firebase Realtime Database
+   - Create users collection (name, email, location, status)
+   - Create messages collection (sender, receiver, text, location, timestamp)
+   - Create chat rooms for user pairs
+
+2. USER REGISTRATION (SIMPLE):
+   - Sign-up: Name + Email only (no password for MVP)
+   - Auto-generate user ID
+   - Store in Firebase
+   - Auto-login after registration
+   - Labels in all 10 languages
+
+3. CHAT INTERFACE:
+   - Add "Chat" tab in main navigation
+   - Show list of users currently using app
+   - Click user to open chat
+   - Message history displayed
+   - Real-time message sync
+   - Labels in all 10 languages
+
+4. LOCATION SHARING:
+   - In chat, add "Share Location" button (📍)
+   - When clicked:
+     * Captures current GPS coordinates
+     * Shows "Location shared: [distance]km away"
+     * Sends message with coordinates
+   - Recipient sees:
+     * Message text
+     * "User shared location: [coordinates]"
+     * Click to view on map
+     * Shows distance and bearing to user
+   - Location displayed on interactive map
+   - Update location in real-time if user moves
+   - Labels in all 10 languages
+
+5. MESSAGE FEATURES:
+   - Text input with send button
+   - Timestamp for each message
+   - Show when user is typing "User is typing..."
+   - Message status: sent/delivered
+   - Auto-scroll to latest message
+   - Simple, clean UI
+
+6. USER STATUS:
+   - Show if user is online/offline
+   - Show "Last seen" time
+   - Green dot for online, gray for offline
+
+7. PRIVACY & SECURITY:
+   - Users can only see other users in chat list
+   - Location only shared when explicitly sent
+   - Messages encrypted in transit
+   - Only Firebase rules: user can see their own messages
+
+IMPORTANT:
+- Keep all previous features working (maps, morse, flashlight, emergencies, notifications, 10 languages)
+- Chat should be simple and intuitive
+- Location sharing must be accurate (use device GPS)
+- Test on mobile
+- All text/labels in all 10 languages
+- Make sure it doesn't slow down the app
+- Firebase free tier is sufficient for MVP
