@@ -1,14 +1,20 @@
 import { initializeApp, getApps } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
+/**
+ * Firebase client config — these values are public by design.
+ * Firebase security is enforced through Firebase Security Rules,
+ * not by keeping these values hidden. They are safe to commit.
+ * See: https://firebase.google.com/docs/projects/api-keys
+ */
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: "AIzaSyDdNoxU7HAxhDdnYWukFsu4WBpvIkAnMpY",
+  authDomain: "quake-watcher.firebaseapp.com",
+  databaseURL: "https://quake-watcher-default-rtdb.firebaseio.com",
+  projectId: "quake-watcher",
+  storageBucket: "quake-watcher.firebasestorage.app",
+  messagingSenderId: "508237567988",
+  appId: "1:508237567988:web:a228115bb05c25b0d54ba1",
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];

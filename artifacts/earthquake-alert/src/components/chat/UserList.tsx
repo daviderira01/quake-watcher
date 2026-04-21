@@ -12,14 +12,17 @@ interface FirebaseUser extends ChatUser {
   lastSeen: number;
 }
 
-function timeAgoShort(ts: number): string {
+function timeAgoShort(
+  ts: number,
+  t: (key: string) => string
+): string {
   const diff = Date.now() - ts;
   const m = Math.floor(diff / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return `${m}m ago`;
+  if (m < 1) return t("chat.time.justNow");
+  if (m < 60) return t("chat.time.minutesAgo").replace("{n}", String(m));
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
+  if (h < 24) return t("chat.time.hoursAgo").replace("{n}", String(h));
+  return t("chat.time.daysAgo").replace("{n}", String(Math.floor(h / 24)));
 }
 
 export function UserList() {
@@ -109,7 +112,7 @@ export function UserList() {
                     {u.online
                       ? t("chat.users.online")
                       : u.lastSeen
-                      ? t("chat.users.lastSeen").replace("{time}", timeAgoShort(u.lastSeen))
+                      ? t("chat.users.lastSeen").replace("{time}", timeAgoShort(u.lastSeen, t))
                       : t("chat.users.offline")}
                   </div>
                 </div>

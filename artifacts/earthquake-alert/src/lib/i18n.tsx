@@ -226,6 +226,11 @@ const en: Dict = {
   "chat.location.shared": "Location Shared",
   "chat.location.viewOnMap": "View on map",
   "chat.location.distance": "{dist} km away",
+  "chat.typing": "{name} is typing...",
+  "chat.time.justNow": "just now",
+  "chat.time.minutesAgo": "{n}m ago",
+  "chat.time.hoursAgo": "{n}h ago",
+  "chat.time.daysAgo": "{n}d ago",
   "chat.logout": "Sign Out",
 };
 
@@ -423,6 +428,11 @@ const es: Dict = {
   "chat.location.shared": "Ubicación compartida",
   "chat.location.viewOnMap": "Ver en el mapa",
   "chat.location.distance": "a {dist} km",
+  "chat.typing": "{name} está escribiendo...",
+  "chat.time.justNow": "ahora mismo",
+  "chat.time.minutesAgo": "hace {n}m",
+  "chat.time.hoursAgo": "hace {n}h",
+  "chat.time.daysAgo": "hace {n}d",
   "chat.logout": "Cerrar sesión",
 };
 
@@ -620,6 +630,11 @@ const fr: Dict = {
   "chat.location.shared": "Position partagée",
   "chat.location.viewOnMap": "Voir sur la carte",
   "chat.location.distance": "à {dist} km",
+  "chat.typing": "{name} est en train d'écrire...",
+  "chat.time.justNow": "à l'instant",
+  "chat.time.minutesAgo": "il y a {n}m",
+  "chat.time.hoursAgo": "il y a {n}h",
+  "chat.time.daysAgo": "il y a {n}j",
   "chat.logout": "Se déconnecter",
 };
 
@@ -817,6 +832,11 @@ const ar: Dict = {
   "chat.location.shared": "تمت مشاركة الموقع",
   "chat.location.viewOnMap": "عرض على الخريطة",
   "chat.location.distance": "{dist} كم",
+  "chat.typing": "{name} يكتب...",
+  "chat.time.justNow": "الآن",
+  "chat.time.minutesAgo": "منذ {n}د",
+  "chat.time.hoursAgo": "منذ {n}س",
+  "chat.time.daysAgo": "منذ {n}ي",
   "chat.logout": "تسجيل الخروج",
 };
 
@@ -1014,6 +1034,11 @@ const zh: Dict = {
   "chat.location.shared": "位置已分享",
   "chat.location.viewOnMap": "在地图上查看",
   "chat.location.distance": "{dist} 公里",
+  "chat.typing": "{name} 正在输入...",
+  "chat.time.justNow": "刚刚",
+  "chat.time.minutesAgo": "{n}分钟前",
+  "chat.time.hoursAgo": "{n}小时前",
+  "chat.time.daysAgo": "{n}天前",
   "chat.logout": "退出",
 };
 
@@ -1211,6 +1236,11 @@ const pt: Dict = {
   "chat.location.shared": "Localização compartilhada",
   "chat.location.viewOnMap": "Ver no mapa",
   "chat.location.distance": "a {dist} km",
+  "chat.typing": "{name} está digitando...",
+  "chat.time.justNow": "agora",
+  "chat.time.minutesAgo": "há {n}min",
+  "chat.time.hoursAgo": "há {n}h",
+  "chat.time.daysAgo": "há {n}d",
   "chat.logout": "Sair",
 };
 
@@ -1408,6 +1438,11 @@ const ru: Dict = {
   "chat.location.shared": "Геопозиция отправлена",
   "chat.location.viewOnMap": "Открыть на карте",
   "chat.location.distance": "{dist} км",
+  "chat.typing": "{name} печатает...",
+  "chat.time.justNow": "только что",
+  "chat.time.minutesAgo": "{n}м назад",
+  "chat.time.hoursAgo": "{n}ч назад",
+  "chat.time.daysAgo": "{n}д назад",
   "chat.logout": "Выйти",
 };
 
@@ -1605,6 +1640,11 @@ const ja: Dict = {
   "chat.location.shared": "位置を共有しました",
   "chat.location.viewOnMap": "地図で見る",
   "chat.location.distance": "{dist}km先",
+  "chat.typing": "{name} が入力中...",
+  "chat.time.justNow": "たった今",
+  "chat.time.minutesAgo": "{n}分前",
+  "chat.time.hoursAgo": "{n}時間前",
+  "chat.time.daysAgo": "{n}日前",
   "chat.logout": "サインアウト",
 };
 
@@ -1802,6 +1842,11 @@ const de: Dict = {
   "chat.location.shared": "Standort geteilt",
   "chat.location.viewOnMap": "Auf Karte anzeigen",
   "chat.location.distance": "{dist} km entfernt",
+  "chat.typing": "{name} tippt...",
+  "chat.time.justNow": "gerade eben",
+  "chat.time.minutesAgo": "vor {n}m",
+  "chat.time.hoursAgo": "vor {n}h",
+  "chat.time.daysAgo": "vor {n}d",
   "chat.logout": "Abmelden",
 };
 
@@ -1999,6 +2044,11 @@ const hi: Dict = {
   "chat.location.shared": "स्थान साझा किया",
   "chat.location.viewOnMap": "मानचित्र पर देखें",
   "chat.location.distance": "{dist} किमी दूर",
+  "chat.typing": "{name} टाइप कर रहे हैं...",
+  "chat.time.justNow": "अभी",
+  "chat.time.minutesAgo": "{n}मिनट पहले",
+  "chat.time.hoursAgo": "{n}घंटे पहले",
+  "chat.time.daysAgo": "{n}दिन पहले",
   "chat.logout": "साइन आउट",
 };
 

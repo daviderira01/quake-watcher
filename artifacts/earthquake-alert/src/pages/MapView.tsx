@@ -13,6 +13,16 @@ import { cn, formatTimeAgo } from "@/lib/utils";
 
 type MapMode = "world" | "nearby";
 
+function getQueryParams(): { lat: number | null; lng: number | null } {
+  const params = new URLSearchParams(window.location.search);
+  const lat = parseFloat(params.get("lat") ?? "");
+  const lng = parseFloat(params.get("lng") ?? "");
+  return {
+    lat: isFinite(lat) ? lat : null,
+    lng: isFinite(lng) ? lng : null,
+  };
+}
+
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371;
   const dLat = (lat2 - lat1) * (Math.PI / 180);
@@ -45,19 +55,25 @@ function MapController({
   mode,
   lat,
   lng,
+  sharedLat,
+  sharedLng,
 }: {
   mode: MapMode;
   lat?: number;
   lng?: number;
+  sharedLat?: number;
+  sharedLng?: number;
 }) {
   const map = useMap();
   useEffect(() => {
-    if (mode === "nearby" && lat != null && lng != null) {
+    if (sharedLat != null && sharedLng != null) {
+      map.flyTo([sharedLat, sharedLng], 12, { duration: 1.5 });
+    } else if (mode === "nearby" && lat != null && lng != null) {
       map.flyTo([lat, lng], 8, { duration: 1.5 });
     } else if (mode === "world") {
       map.flyTo([20, 0], 2, { duration: 1.5 });
     }
-  }, [mode, lat, lng, map]);
+  }, [mode, lat, lng, sharedLat, sharedLng, map]);
   return null;
 }
 
@@ -65,6 +81,7 @@ export default function MapView() {
   const [mode, setMode] = useState<MapMode>("world");
   const { location, requestLocation } = useUserLocation();
   const { t } = useI18n();
+  const { lat: sharedLat, lng: sharedLng } = getQueryParams();
 
   const eqParams = {
     minMagnitude: 3.0,
@@ -229,7 +246,36 @@ export default function MapView() {
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
             />
 
-            <MapController mode={mode} lat={location?.lat} lng={location?.lng} />
+            <MapController
+              mode={mode}
+              lat={location?.lat}
+              lng={location?.lng}
+              sharedLat={sharedLat ?? undefined}
+              sharedLng={sharedLng ?? undefined}
+            />
+
+            {/* Shared location pin from chat */}
+            {sharedLat != null && sharedLng != null && (
+              <CircleMarker
+                center={[sharedLat, sharedLng]}
+                radius={12}
+                pathOptions={{
+                  color: "#3b82f6",
+                  fillColor: "#3b82f6",
+                  fillOpacity: 0.9,
+                  weight: 2,
+                }}
+              >
+                <Popup>
+                  <div style={{ fontWeight: "bold", color: "#3b82f6" }}>
+                    <span>💬 </span>{t("chat.location.shared")}
+                  </div>
+                  <div style={{ color: "#94a3b8", fontSize: "12px" }}>
+                    {sharedLat.toFixed(5)}, {sharedLng.toFixed(5)}
+                  </div>
+                </Popup>
+              </CircleMarker>
+            )}
 
             {/* Earthquake markers */}
             {displayEqs.map((eq) => {

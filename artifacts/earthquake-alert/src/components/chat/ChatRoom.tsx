@@ -149,7 +149,6 @@ function MessageBubble({
 
         <span className={cn("text-xs text-muted-foreground/60 px-1", isMe && "text-right")}>
           {time}
-          {isMe && " ✓✓"}
         </span>
       </div>
     </div>
@@ -326,14 +325,17 @@ export function ChatRoom({
           />
         ))}
         {otherTyping && (
-          <div className="flex gap-2 mb-2">
+          <div className="flex gap-2 mb-2 items-end">
             <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-bold text-primary shrink-0">
               {otherUser?.name.charAt(0).toUpperCase() ?? "?"}
             </div>
-            <div className="bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-2.5 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "0ms" }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "150ms" }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce" style={{ animationDelay: "300ms" }} />
+            <div className="bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-2.5 flex items-center gap-2">
+              <span className="text-xs text-muted-foreground italic">
+                {t("chat.typing").replace("{name}", otherUser?.name ?? "...")}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce shrink-0" style={{ animationDelay: "0ms" }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce shrink-0" style={{ animationDelay: "150ms" }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce shrink-0" style={{ animationDelay: "300ms" }} />
             </div>
           </div>
         )}
