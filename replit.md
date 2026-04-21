@@ -24,6 +24,12 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 
 - Live USGS earthquake feed with filtering (magnitude, time period)
 - User geolocation detection for nearby alerts
+- Push notifications (Web Notifications API + Service Worker) triggered when a quake matches user's magnitude/distance thresholds
+- In-app alert banner (fixed top, red, auto-dismisses in 30s) for matching earthquakes
+- Settings page (`/settings`): magnitude threshold (M3-M6), distance threshold (50/100/200km), notification/sound/vibration toggles, alert history (last 20), notification permission request
+- Alert preferences stored in localStorage via `AlertPreferencesContext` — shared across all components
+- Smart dedup: each earthquake ID only triggers one notification (seen IDs stored in localStorage)
+- `public/sw.js` service worker handles notification click → opens map or emergency contacts
 - Interactive Leaflet world map with react-leaflet (dark CARTO tiles, color-coded CircleMarkers, zoom/pan, popups)
 - World Map / Nearby Map toggle — nearby mode filters to 100km radius, draws Circle overlay, shows danger banner for M5+ within 50km
 - Severity-coded alerts: RED (M7+), ORANGE (M6+), YELLOW (M5+), GREEN (<M5)

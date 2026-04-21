@@ -1,0 +1,54 @@
+Add push notifications with customizable alert parameters:
+
+1. ALERT PREFERENCES SETTINGS:
+   - Add "Settings" or "Alert Preferences" option in hamburger menu
+   - User can customize:
+     * Magnitude threshold: [M3+] [M4+] [M5+] [M6+] (radio buttons)
+     * Distance threshold: [50km] [100km] [200km] (radio buttons)
+     * Enable/disable notifications (toggle switch)
+     * Sound on/off (toggle)
+     * Vibration on/off (toggle)
+   - Save preferences to localStorage
+   - Labels in all 10 languages
+
+2. PUSH NOTIFICATIONS:
+   - When earthquake detected from USGS:
+     * Check if magnitude >= user's threshold
+     * Check if distance <= user's distance threshold
+     * If both match: SEND PUSH NOTIFICATION
+   - Notification content:
+     * Title: "🚨 EARTHQUAKE ALERT!" (in user's language)
+     * Body: "M[magnitude] at [distance]km from your location"
+     * Action buttons: "View Map" / "Emergency Contacts"
+   - Notification appears even if app is closed
+   - Works on mobile and desktop
+
+3. IN-APP ALERT BANNER:
+   - When earthquake matches criteria:
+     * Red pulsing banner at top of screen
+     * Shows: "M5.2 Earthquake - 45km from you"
+     * Countdown: "Alert sent at 14:32"
+     * Close button
+   - Stays visible for 30 seconds or until dismissed
+   - Works on all views (dashboard, map, etc)
+
+4. ALERT HISTORY:
+   - Keep log of last 20 alerts received
+   - Show in "Recent Alerts" section
+   - Include: Time, Magnitude, Distance, Location
+   - Clear history button
+   - Labels in all 10 languages
+
+5. REQUEST NOTIFICATION PERMISSION:
+   - First time user opens app in nearby map mode:
+     * Prompt: "Enable earthquake alerts?" (in user's language)
+     * [Allow] [Deny]
+   - If denied, show option in Settings to re-enable
+   - On Android/iOS: Use browser Notification API
+
+IMPORTANT:
+- Keep all previous features working (maps, morse, flashlight, emergency contacts, 10 languages)
+- Notifications should be smart (don't spam)
+- Check magnitude and distance every 30 seconds
+- Make sure settings are intuitive for users
+- Test that notifications work on mobile
