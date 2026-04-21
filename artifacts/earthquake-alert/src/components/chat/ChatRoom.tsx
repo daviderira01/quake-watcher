@@ -7,6 +7,8 @@ import {
   set,
   remove,
   off,
+  update,
+  get,
 } from "firebase/database";
 import { Link } from "wouter";
 import {
@@ -22,11 +24,14 @@ import { useFirebaseUser, type ChatUser } from "@/lib/firebaseUser";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+type MsgStatus = "sent" | "delivered";
+
 interface BaseMsg {
   id: string;
   senderId: string;
   senderName: string;
   timestamp: number;
+  status?: MsgStatus;
 }
 interface TextMsg extends BaseMsg {
   type: "text";
@@ -147,8 +152,16 @@ function MessageBubble({
           </div>
         )}
 
-        <span className={cn("text-xs text-muted-foreground/60 px-1", isMe && "text-right")}>
+        <span className={cn("flex items-center gap-0.5 text-xs text-muted-foreground/60 px-1", isMe && "justify-end")}>
           {time}
+          {isMe && (
+            <span
+              title={msg.status === "delivered" ? t("chat.status.delivered") : t("chat.status.sent")}
+              className={cn("ml-0.5", msg.status === "delivered" ? "text-primary" : "text-muted-foreground/50")}
+            >
+              {msg.status === "delivered" ? "✓✓" : "✓"}
+            </span>
+          )}
         </span>
       </div>
     </div>
@@ -247,6 +260,7 @@ export function ChatRoom({
       senderId: user.id,
       senderName: user.name,
       timestamp: Date.now(),
+      status: "sent",
     });
     setSending(false);
     inputRef.current?.focus();
@@ -269,12 +283,32 @@ export function ChatRoom({
         senderId: user.id,
         senderName: user.name,
         timestamp: Date.now(),
+        status: "sent",
       });
     } catch {
     } finally {
       setGettingLoc(false);
     }
   };
+
+  useEffect(() => {
+    const markDelivered = async () => {
+      const msgsRef = ref(db, `messages/${roomId}`);
+      const snap = await get(msgsRef);
+      const data = snap.val() as Record<string, Omit<ChatMsg, "id">> | null;
+      if (!data) return;
+      const updates: Record<string, string> = {};
+      for (const [id, msg] of Object.entries(data)) {
+        if (msg.senderId === otherUserId && msg.status !== "delivered") {
+          updates[`messages/${roomId}/${id}/status`] = "delivered";
+        }
+      }
+      if (Object.keys(updates).length > 0) {
+        await update(ref(db, "/"), updates);
+      }
+    };
+    void markDelivered();
+  }, [roomId, otherUserId]);
 
   return (
     <div className="flex flex-col h-full">
