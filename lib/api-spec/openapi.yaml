@@ -3,13 +3,19 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Earthquake Alert API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: earthquakes
+    description: Earthquake data operations
+  - name: alerts
+    description: Alert operations
+  - name: ai
+    description: AI analysis operations
 paths:
   /healthz:
     get:
@@ -24,6 +30,146 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /earthquakes:
+    get:
+      operationId: getEarthquakes
+      tags: [earthquakes]
+      summary: Get recent earthquakes
+      description: Fetches recent earthquakes from USGS API with optional filters
+      parameters:
+        - name: minMagnitude
+          in: query
+          schema:
+            type: number
+            default: 2.5
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 7
+        - name: lat
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: lng
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: radius
+          in: query
+          schema:
+            type: ["number", "null"]
+      responses:
+        "200":
+          description: List of earthquakes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Earthquake"
+
+  /earthquakes/stats:
+    get:
+      operationId: getEarthquakeStats
+      tags: [earthquakes]
+      summary: Get earthquake statistics
+      description: Summary statistics for recent earthquake activity
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 7
+      responses:
+        "200":
+          description: Earthquake statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EarthquakeStats"
+
+  /earthquakes/{id}:
+    get:
+      operationId: getEarthquakeById
+      tags: [earthquakes]
+      summary: Get single earthquake details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Earthquake details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Earthquake"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /alerts:
+    get:
+      operationId: getAlerts
+      tags: [alerts]
+      summary: Get active alerts
+      description: Get earthquake alerts for a location
+      parameters:
+        - name: lat
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: lng
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: radius
+          in: query
+          schema:
+            type: number
+            default: 500
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /ai/analyze:
+    post:
+      operationId: analyzeEarthquakes
+      tags: [ai]
+      summary: AI analysis of earthquake activity
+      description: Uses AI to analyze recent earthquake patterns and provide insights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeRequest"
+      responses:
+        "200":
+          description: AI analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +180,213 @@ components:
       required:
         - status
 
+    Earthquake:
+      type: object
+      properties:
+        id:
+          type: string
+        magnitude:
+          type: number
+        place:
+          type: string
+        time:
+          type: integer
+        updated:
+          type: integer
+        url:
+          type: string
+        detail:
+          type: string
+        felt:
+          type: ["integer", "null"]
+        cdi:
+          type: ["number", "null"]
+        mmi:
+          type: ["number", "null"]
+        alert:
+          type: ["string", "null"]
+        status:
+          type: string
+        tsunami:
+          type: integer
+        sig:
+          type: integer
+        net:
+          type: string
+        code:
+          type: string
+        ids:
+          type: string
+        sources:
+          type: string
+        types:
+          type: string
+        nst:
+          type: ["integer", "null"]
+        dmin:
+          type: ["number", "null"]
+        rms:
+          type: ["number", "null"]
+        gap:
+          type: ["number", "null"]
+        magType:
+          type: string
+        type:
+          type: string
+        title:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        depth:
+          type: number
+      required:
+        - id
+        - magnitude
+        - place
+        - time
+        - updated
+        - url
+        - detail
+        - alert
+        - status
+        - tsunami
+        - sig
+        - net
+        - code
+        - ids
+        - sources
+        - types
+        - magType
+        - type
+        - title
+        - latitude
+        - longitude
+        - depth
+
+    EarthquakeStats:
+      type: object
+      properties:
+        totalCount:
+          type: integer
+        avgMagnitude:
+          type: number
+        maxMagnitude:
+          type: number
+        minMagnitude:
+          type: number
+        majorCount:
+          type: integer
+        moderateCount:
+          type: integer
+        minorCount:
+          type: integer
+        tsunamiCount:
+          type: integer
+        byDay:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+              count:
+                type: integer
+              maxMagnitude:
+                type: number
+            required:
+              - date
+              - count
+              - maxMagnitude
+      required:
+        - totalCount
+        - avgMagnitude
+        - maxMagnitude
+        - minMagnitude
+        - majorCount
+        - moderateCount
+        - minorCount
+        - tsunamiCount
+        - byDay
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        earthquakeId:
+          type: string
+        level:
+          type: string
+          enum: [green, yellow, orange, red]
+        message:
+          type: string
+        magnitude:
+          type: number
+        place:
+          type: string
+        time:
+          type: integer
+        distance:
+          type: ["number", "null"]
+      required:
+        - id
+        - earthquakeId
+        - level
+        - message
+        - magnitude
+        - place
+        - time
+        - distance
+
+    AnalyzeRequest:
+      type: object
+      properties:
+        earthquakes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Earthquake"
+        userLat:
+          type: ["number", "null"]
+        userLng:
+          type: ["number", "null"]
+        timeframeDays:
+          type: integer
+          default: 7
+      required:
+        - earthquakes
+
+    AnalysisResult:
+      type: object
+      properties:
+        summary:
+          type: string
+        riskLevel:
+          type: string
+          enum: [low, moderate, high, critical]
+        keyFindings:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+        trend:
+          type: string
+          enum: [increasing, stable, decreasing]
+      required:
+        - summary
+        - riskLevel
+        - keyFindings
+        - recommendations
+        - trend
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

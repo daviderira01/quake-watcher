@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Earthquake Alert"
+version = "1.0.0"
+id = "artifacts/earthquake-alert"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25379
+
+[services.development]
+run = "pnpm --filter @workspace/earthquake-alert run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/earthquake-alert", "run", "build" ]
+publicDir = "artifacts/earthquake-alert/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25379"
+BASE_PATH = "/"
