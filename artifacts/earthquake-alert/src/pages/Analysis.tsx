@@ -22,7 +22,7 @@ export default function Analysis() {
   const [minMag, setMinMag] = useState(2.5);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const { location } = useUserLocation();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const eqParams = { minMagnitude: minMag, limit: 100, days };
   const { data: earthquakes, isLoading: eqLoading } = useGetEarthquakes(eqParams, {
@@ -45,6 +45,7 @@ export default function Analysis() {
         userLat: location?.lat ?? undefined,
         userLng: location?.lng ?? undefined,
         timeframeDays: days,
+        language: lang,
       },
     });
   };

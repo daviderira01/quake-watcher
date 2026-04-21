@@ -27,16 +27,20 @@ A real-time seismic monitoring dashboard that fetches live earthquake data from 
 - SVG world map with plotted earthquake epicenters
 - Severity-coded alerts: RED (M7+), ORANGE (M6+), YELLOW (M5+), GREEN (<M5)
 - Tsunami warning detection and prominence
-- AI-powered seismic pattern analysis using OpenAI
+- AI-powered seismic pattern analysis using OpenAI (responses in user's selected language)
 - Statistics charts (events per day, peak magnitude) using Recharts
+- Full i18n system with 10 languages (en, es, fr, ar, zh, pt, ru, ja, de, hi), localStorage persistence, RTL support
+- 🔦 Flashlight/Torch button using Web Torch API (device camera torch)
+- Emergency Contacts manager with localStorage storage, call buttons, and alert integration
 
 ## Pages
 
-- `/` — Dashboard (live feed, stats, alerts, AI CTA)
+- `/` — Dashboard (live feed, stats, alerts, AI CTA, flashlight button)
 - `/map` — SVG world map view
 - `/alerts` — Alert history sorted by severity
-- `/analysis` — AI analysis with configurable parameters
+- `/analysis` — AI analysis with configurable parameters (responds in selected language)
 - `/stats` — Charts and statistics
+- `/emergency` — Emergency Contacts manager with call/call-all functionality
 
 ## Key Commands
 

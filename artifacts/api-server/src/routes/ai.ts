@@ -11,7 +11,7 @@ router.post("/ai/analyze", async (req, res) => {
     return;
   }
 
-  const { earthquakes, userLat, userLng, timeframeDays = 7 } = parseResult.data;
+  const { earthquakes, userLat, userLng, timeframeDays = 7, language } = parseResult.data;
 
   if (earthquakes.length === 0) {
     res.json({
@@ -39,13 +39,21 @@ router.post("/ai/analyze", async (req, res) => {
     tsunami: e.tsunami === 1,
   }));
 
-  const systemPrompt = `You are a seismic analyst providing clear, factual analysis of earthquake activity. 
+  const languageMap: Record<string, string> = {
+    en: "English", es: "Spanish", fr: "French", ar: "Arabic",
+    zh: "Chinese (Simplified)", pt: "Portuguese", ru: "Russian",
+    ja: "Japanese", de: "German", hi: "Hindi",
+  };
+  const responseLang = language && languageMap[language] ? languageMap[language] : "English";
+
+  const systemPrompt = `You are a seismic analyst providing clear, factual analysis of earthquake activity.
+IMPORTANT: You MUST respond entirely in ${responseLang}. All text in summary, keyFindings, and recommendations must be written in ${responseLang}.
 Respond with a JSON object containing exactly these fields:
-- summary: string (2-3 sentences describing overall activity)
-- riskLevel: one of "low" | "moderate" | "high" | "critical"
-- keyFindings: array of 3-5 strings (specific observations)
-- recommendations: array of 2-4 strings (actionable safety advice)
-- trend: one of "increasing" | "stable" | "decreasing"
+- summary: string (2-3 sentences describing overall activity, in ${responseLang})
+- riskLevel: one of "low" | "moderate" | "high" | "critical" (keep these values in English as-is)
+- keyFindings: array of 3-5 strings (specific observations, in ${responseLang})
+- recommendations: array of 2-4 strings (actionable safety advice, in ${responseLang})
+- trend: one of "increasing" | "stable" | "decreasing" (keep these values in English as-is)
 
 Base your analysis on actual seismic data patterns. Be concise and scientifically accurate.`;
 

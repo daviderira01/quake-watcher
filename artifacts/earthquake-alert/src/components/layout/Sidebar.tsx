@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Activity, AlertTriangle, BarChart3, Brain, ChevronDown, Check, Globe, MapPin, Menu, X } from "lucide-react";
+import { Activity, AlertTriangle, BarChart3, Brain, ChevronDown, Check, Globe, MapPin, Menu, PhoneCall, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LANGUAGES, useI18n, type LangCode } from "@/lib/i18n";
 
@@ -17,6 +17,7 @@ export function Sidebar() {
     { href: "/alerts", labelKey: "nav.alerts", testid: "alerts", icon: AlertTriangle },
     { href: "/analysis", labelKey: "nav.analysis", testid: "ai-analysis", icon: Brain },
     { href: "/stats", labelKey: "nav.stats", testid: "statistics", icon: BarChart3 },
+    { href: "/emergency", labelKey: "nav.emergency", testid: "emergency", icon: PhoneCall },
   ];
 
   const close = () => setMobileOpen(false);

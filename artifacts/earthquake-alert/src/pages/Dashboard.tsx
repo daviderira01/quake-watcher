@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Activity, AlertTriangle, Brain, Globe, MapPin, RefreshCw, TrendingUp } from "lucide-react";
+import { useFlashlight } from "@/hooks/useFlashlight";
 import {
   useGetEarthquakes,
   getGetEarthquakesQueryKey,
@@ -21,6 +22,7 @@ export default function Dashboard() {
   const queryClient = useQueryClient();
   const { location, loading: locLoading, error: locError, requestLocation } = useUserLocation();
   const { t } = useI18n();
+  const { state: flashState, toggle: toggleFlash } = useFlashlight();
 
   const eqParams = {
     minMagnitude,
@@ -81,6 +83,22 @@ export default function Dashboard() {
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             {t("common.live")}
           </div>
+          <button
+            data-testid="button-flashlight"
+            onClick={() => void toggleFlash()}
+            title={flashState === "unsupported" ? t("dash.flashlightUnsupported") : t("dash.flashlight")}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
+              flashState === "on"
+                ? "bg-amber-400 text-black hover:bg-amber-300"
+                : flashState === "unsupported"
+                ? "bg-secondary text-muted-foreground cursor-not-allowed opacity-50"
+                : "bg-secondary text-secondary-foreground hover:bg-accent"
+            )}
+          >
+            <span>🔦</span>
+            {flashState === "on" ? t("dash.flashlightOff") : t("dash.flashlight")}
+          </button>
           <button
             data-testid="button-refresh"
             onClick={handleRefresh}

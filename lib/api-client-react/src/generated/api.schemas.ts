@@ -95,6 +95,7 @@ export interface AnalyzeRequest {
   /** @nullable */
   userLng?: number | null;
   timeframeDays?: number;
+  language?: string;
 }
 
 export type AnalysisResultRiskLevel =

@@ -203,6 +203,7 @@ export const AnalyzeEarthquakesBody = zod.object({
   timeframeDays: zod
     .number()
     .default(analyzeEarthquakesBodyTimeframeDaysDefault),
+  language: zod.string().optional(),
 });
 
 export const AnalyzeEarthquakesResponse = zod.object({
